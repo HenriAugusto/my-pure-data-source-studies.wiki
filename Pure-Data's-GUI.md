@@ -42,10 +42,23 @@ Then the method automatically binds the Esc and Enter keys to procs given
 * dialog_message::ok
 * dialog_message::cancel
 
-_that might not be familiar for people with some programming backgrounds. But yeah, you can use a string to tell Tcl which function to call :)_
-
 ```Tcl
 bind $mytoplevel <KeyPress-Escape>   "dialog_${dialogname}::cancel $mytoplevel"
 bind $mytoplevel <KeyPress-Return>   "dialog_${dialogname}::ok $mytoplevel"
 bind $mytoplevel <$::modifier-Key-w> "dialog_${dialogname}::cancel $mytoplevel"
+```
+
+_that might not be familiar for people with some programming backgrounds. But yeah, you can use a string to tell Tcl which function to call _
+
+Also take notice of the
+
+[namespace and export call in each dialog tcl file!](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/dialog_message.tcl#L10)
+
+```Tcl
+namespace eval ::dialog_message:: {
+    variable message_history {"pd dsp 1"}
+    variable history_position 0
+
+    namespace export open_message_dialog
+}
 ```
