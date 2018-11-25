@@ -52,16 +52,12 @@ which as you can see has to detect if there is already a tcl window named **.mes
 
 When the [create_dialog](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/dialog_message.tcl#L58) proc is called it creates all the tcl stuff related to that window.
 
-Notice it calls [proc ::pd_bindings::dialog_bindings {mytoplevel dialogname}](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_bindings.tcl#L147)
+Notice it calls [the following line](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_bindings.tcl#L147)
+which takes as arguments the toplevel to bind to and the **dialogname** which is arbitrary
 
-
-which takes as an argument the toplevel to bind and the **dialogname** which is arbitrary
-
-the [proc ::dialog_message::create_dialog {mytoplevel}](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/dialog_message.tcl#L58)
-
-creates the dialog and calls
-
-
+```Tcl
+::pd_bindings::dialog_bindings .message "message"
+```
 
 Then the method automatically binds the Esc and Enter keys to procs given
 
@@ -76,9 +72,9 @@ bind $mytoplevel <$::modifier-Key-w> "dialog_${dialogname}::cancel $mytoplevel"
 
 _that might not be familiar for people with some programming backgrounds. But yeah, you can use a string to tell Tcl which function to call _
 
-Also take notice of the
+Also take notice that there is a [namespace and export call in each dialog tcl file!](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/dialog_message.tcl#L10)
 
-[namespace and export call in each dialog tcl file!](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/dialog_message.tcl#L10)
+In the case of the message dialog those procs live on the **::dialog_message::** namespace.
 
 ```Tcl
 namespace eval ::dialog_message:: {
