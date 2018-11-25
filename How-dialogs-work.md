@@ -2,9 +2,7 @@
 
 ## Introduction
 
-It all starts in
-
-[pd_menus.tcl](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_menus.tcl)
+It all starts in [pd_menus.tcl](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_menus.tcl)
 
 Let's use the Message dialog (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) as an example.
 
