@@ -84,3 +84,19 @@ namespace eval ::dialog_message:: {
     namespace export open_message_dialog
 }
 ```
+
+## The hotkey
+
+The hotkey is defined in [pd_bindings.tcl](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_bindings.tcl#L87)
+
+```Tcl
+ bind all <$::modifier-Shift-Key-J> {menu_send %W hslider}
+    bind all <$::modifier-Shift-Key-I> {menu_send %W hradio}
+    bind all <$::modifier-Shift-Key-L> {menu_clear_console}
+    bind all <$::modifier-Shift-Key-M> {menu_message_dialog}
+    bind all <$::modifier-Shift-Key-N> {menu_send %W numbox}
+    bind all <$::modifier-Shift-Key-Q> {pdsend "pd quit"}
+    bind all <$::modifier-Shift-Key-R> {menu_send %W tidy}
+    bind all <$::modifier-Shift-Key-S> {menu_send %W menusaveas}
+bind all <$::modifier-Shift-Key-T> {menu_send %W toggle}
+```
