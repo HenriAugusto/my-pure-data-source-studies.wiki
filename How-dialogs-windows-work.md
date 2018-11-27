@@ -1,6 +1,8 @@
-# How the dialogs work
+# How the dialogs windows work
 
 ## Introduction
+
+Dialog windows are the ones you open through the PD's menu. Like the **message** window, or the **find** window.
 
 It all starts in [pd_menus.tcl](https://github.com/pure-data/pure-data/blob/7c27aa0ad505bb4802eee3fc40886836c814353f/tcl/pd_menus.tcl)
 
